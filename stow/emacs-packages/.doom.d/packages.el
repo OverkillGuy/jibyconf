@@ -129,3 +129,6 @@
 (package! dumb-jump :pin "9ce4598e9c485821a6e639fa48854d8e05acd970")
 (package! easy-escape :pin "938497a21e65ba6b3ff8ec90e93a6d0ab18dc9b4")
 (package! sql-indent :pin "0e93fb4878aa3788084ce44b8e8ec8919af708a4")
+(package! eca
+  :recipe (:host github :repo "editor-code-assistant/eca-emacs" :files ("*.el")) 
+  :pin "0344ba2a14bb1a52a9fdf1aa29120ea04513138f")
