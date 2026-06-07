@@ -1,0 +1,16 @@
+[Unit]
+Description=MCPO MCP Gateway (for Open-WebUI)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/uvx mcpo \
+  --config .config/eca/mcpo_config.json\
+  --port 8002 \
+  -k ${MCPO_API_KEY}
+EnvironmentFile=%h/.config/eca/mcpo.env
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

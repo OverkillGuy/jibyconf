@@ -1,0 +1,23 @@
+[Unit]
+Description=Open WebUI Container
+After=network.target lmstudio.service
+Requires=lmstudio.service
+
+[Container]
+Image=ghcr.io/open-webui/open-webui:main
+ContainerName=open-webui
+Volume=open-webui:/app/backend/data
+# Access other devices on the system (LMStudio)
+Network=host
+## Disabled because host network mode
+# PublishPort=3000:8080
+
+[Service]
+Restart=no
+TimeoutStartSec=300
+# Get podman via homebrew on linux:
+Environment=PATH=/home/linuxbrew/.linuxbrew/bin:/usr/local/bin:/usr/bin:/bin
+
+
+[Install]
+WantedBy=default.target

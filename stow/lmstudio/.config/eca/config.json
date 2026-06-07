@@ -1,0 +1,85 @@
+{
+  "providers": {
+    "lmstudio": {
+      "api": "openai-chat",
+      "url": "http://localhost:8001",
+      "key": "${cmd:pass hally/lmstudio/emacs_lmstudio_api}",
+      "completionUrlRelativePath": "/v1/chat/completions",
+      "httpClient": {
+        "version": "http-1.1"
+      },
+      "models": {
+        "qwen/qwen3.6-35b-a3b": {},
+        "qwen/qwen3.6-27b": {
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "context": 92000
+          }
+        },
+        "qwen/qwen3.5-35b-a3b": {},
+        "gemma-4-31b-it": {},
+        "google/gemma-4-26b-a4b": {}
+      }
+    },
+    "mistral": {
+      "api": "openai-chat",
+      "url": "https://api.mistral.ai/v1",
+      "key": "${cmd:pass mistral/mistral_api_key_emacs_hally}",
+      "models": {
+        "mistral-medium": {
+          "extraPayload": {
+            "max_completion_tokens": null
+          }
+        },
+        "mistral-small-latest": {},
+        "mistral-medium-latest": {},
+        "mistral-large-latest": {},
+        "magistral-medium-latest": {},
+        "devstral-latest": {}
+      }
+    }
+  },
+  "defaultModel": "lmstudio/qwen/qwen3.6-27b",
+  "plugins": {
+    "install": [
+      "context-mode",
+      "notify-hooks",
+      "secret-guard"
+    ]
+  },
+  "mcpServers": {
+    "webfetch": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ]
+    },
+    "websearch-ddg": {
+      "command": "uvx",
+      "args": [
+        "duckduckgo-mcp-server"
+      ]
+    },
+    "emacs": {
+      "command": "socat",
+      "args": [
+        "-",
+        "UNIX-CONNECT:/home/jiby/.emacs.d/.local/cache/emacs-mcp-server.sock"
+      ],
+      "transport": "stdio"
+    },
+    "fastmail": {
+        "url": "https://api.fastmail.com/mcp",
+        "headers": {
+            "Authorization": "Bearer ${cmd:pass hally/fastmail_mcp_ro}"
+      }
+    }
+  },
+  "disabledTools": [
+    "eca__shell_command"
+  ],
+  "$schema": "https://eca.dev/config.json"
+}
