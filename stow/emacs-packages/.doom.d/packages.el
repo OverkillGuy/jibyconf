@@ -132,3 +132,7 @@
 (package! eca
   :recipe (:host github :repo "editor-code-assistant/eca-emacs" :files ("*.el")) 
   :pin "0344ba2a14bb1a52a9fdf1aa29120ea04513138f")
+(package! mcp-server
+  :recipe (:type git :host github :repo "rhblind/emacs-mcp-server"
+           :files ("*.el" "tools/*.el" "mcp-wrapper.py" "mcp-wrapper.sh"))
+  :pin "a5d749cf9880598f66308545985526fd4460627f")
