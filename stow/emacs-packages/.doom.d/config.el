@@ -446,7 +446,7 @@ will not be modified."
             :stream t
             :protocol "http"
             :host "localhost:8001"
-            ;; :key (password-store-get "hally/lmstudio/emacs_lmstudio_api")
+            :key (password-store-get "hally/lmstudio/emacs_lmstudio_api")
             ;; :endpoint "/v1/chat/completions"
             :models '(
                       (qwen/qwen3.6-35b-a3b
