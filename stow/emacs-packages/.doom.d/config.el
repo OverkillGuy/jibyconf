@@ -1,10 +1,16 @@
 ;;; $DOOMDIR/config.el -*- lexical-binding: t; -*-
 
+(defun list-directories-via-find (path)
+  "Return a list of directory paths under PATH by calling `find -type d`."
+  (split-string
+   (shell-command-to-string (format "find %s -type d  -not -name '.*'" path))
+   "[\n\r]+" t))
+
 (setopt user-full-name "Jb Doyon"
         user-mail-address "jb@jiby.tech"
         doom-theme 'doom-one
-        org-directory "~/dev/"
-        org-agenda-files org-directory
+        org-directory "~/dev/notes/"
+        org-agenda-files (list-directories-via-find org-directory)
         display-line-numbers-type t
         doom-font (font-spec :family "Fira Mono" :size 20)
         sentence-end-double-space nil
@@ -353,7 +359,7 @@ will not be modified."
                 (propertize "${doom-type:12}" 'face 'font-lock-keyword-face)
                 (propertize "${doom-tags:42}" 'face '(:inherit org-tag :box nil))))
   (setopt org-roam-directory
-         (expand-file-name "notes/roam"
+         (expand-file-name "roam"
                          (file-name-as-directory
                           (expand-file-name org-directory)))
            org-roam-dailies-directory org-roam-directory)
