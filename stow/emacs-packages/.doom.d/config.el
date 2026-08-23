@@ -39,12 +39,6 @@
                       :foreground "red"
                       :inherit 'rainbow-delimiters-base-face))
 
-(use-package company
-  :config
-  ; Remove company-ispell (dictionary-based completes) from any completion
-  (setopt +company-backend-alist (assq-delete-all 'text-mode +company-backend-alist))
-  (add-to-list '+company-backend-alist '(text-mode (:separate company-dabbrev company-yasnippet))))
-
 (defvar jb/compilation-complete-icon "/home/jiby/dev/foss/emacs-dragon-icon/AppIcons/emacs-dragon-icon.iconset/icon_128x128.png")
 
 (defun jb/compilation-finished-unfocused-notify (buffer desc)
@@ -262,6 +256,11 @@ will not be modified."
 (use-package org
   ;; No line numbers in org-mode, you monsters
   :hook (text-mode . doom-disable-line-numbers-h)
+  ;; Don't show me dictionary words in org-mode
+  (org-mode . (lambda ()
+                (setq-local completion-at-point-functions
+                            (remove #'ispell-completion-at-point
+                                    completion-at-point-functions))))
   :custom
   (org-id-link-to-org-use-id t)
   (org-export-with-entities nil)
