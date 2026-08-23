@@ -449,24 +449,19 @@ will not be modified."
             :key (password-store-get "hally/lmstudio/emacs_lmstudio_api")
             ;; :endpoint "/v1/chat/completions"
             :models '(
-                      (qwen/qwen3.6-35b-a3b
-                       :capabilities (media tool-use json url)
-                       :mime-types ("image/jpeg" "image/png" "image/gif" "image/webp"))
-                      (qwen/qwen3.6-27b
-                       :capabilities (media tool-use json url)
-                       :mime-types ("image/jpeg" "image/png" "image/gif" "image/webp"))
-                      (qwen/qwen3.5-35b-a3b
-                       :capabilities (media tool-use json url)
-                       :mime-types ("image/jpeg" "image/png" "image/gif" "image/webp"))
+                      (qwen/qwen3.8-27b
+                       :capabilities (media tool-use json url responses-api)
+                       :mime-types ("image/jpeg" "image/png" "image/gif" "image/webp")
+                       :context-window 64000 :input-cost 0.0 :output-cost 0)
                       (gemma-4-31b-it
                        :capabilities (media tool-use json url)
                        :mime-types ("image/jpeg" "image/png" "image/gif" "image/webp"))
                       (google/gemma-4-26b-a4b
                        :capabilities (media tool-use json url)
                        :mime-types ("image/jpeg" "image/png" "image/gif" "image/webp"))))
-            gptel-model 'qwen/qwen3.6-27b
+            gptel-model 'qwen/qwen3.8-27b
             gptel-quick-backend gptel-backend
-            gptel-quick-model 'qwen/qwen3.6-27b))
+            gptel-quick-model 'qwen/qwen3.8-27b))
 
 
 ;; TODO gptel-post-response hook evil-scroll-line-to-bottom

@@ -9,17 +9,20 @@
         "version": "http-1.1"
       },
       "models": {
-        "qwen/qwen3.6-35b-a3b": {},
-        "qwen/qwen3.6-27b": {
+        "qwen/qwen3.8-27b": {
           "cost": {
             "input": 0,
             "output": 0
           },
           "limit": {
-            "context": 92000
+            "context": 64000
+          },
+          "variants": {
+            "high": {"reasoning_effort": "xhigh"},
+            "low": {"reasoning_effort": "low"},
+            "nothink": {"enable_thinking": false}
           }
         },
-        "qwen/qwen3.5-35b-a3b": {},
         "gemma-4-31b-it": {},
         "google/gemma-4-26b-a4b": {}
       }
@@ -42,12 +45,11 @@
       }
     }
   },
-  "defaultModel": "lmstudio/qwen/qwen3.6-27b",
+  "defaultModel": "lmstudio/qwen/qwen3.8-27b",
   "plugins": {
     "install": [
       "context-mode",
-      "notify-hooks",
-      "secret-guard"
+      "notify-hooks"
     ]
   },
   "mcpServers": {
