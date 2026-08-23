@@ -710,3 +710,8 @@ will not be modified."
   "Highlight non-ascii characters."
   (interactive)
   (highlight-regexp "[^[:ascii:]]+"))
+
+(use-package eca
+  :custom
+  (eca-chat-use-side-window nil)
+  (eca-chat-tab-line nil))

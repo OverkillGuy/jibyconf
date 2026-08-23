@@ -131,7 +131,7 @@
 (package! sql-indent :pin "0e93fb4878aa3788084ce44b8e8ec8919af708a4")
 (package! eca
   :recipe (:host github :repo "editor-code-assistant/eca-emacs" :files ("*.el")) 
-  :pin "0344ba2a14bb1a52a9fdf1aa29120ea04513138f")
+  :pin "51d11e2ae57b552e26b58b39835cff23c2af6a00")
 (package! mcp-server
   :recipe (:type git :host github :repo "rhblind/emacs-mcp-server"
            :files ("*.el" "tools/*.el" "mcp-wrapper.py" "mcp-wrapper.sh"))
