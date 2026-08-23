@@ -368,10 +368,10 @@ will not be modified."
    '(
      ("c" "concept" plain "%?"
       :target
-      (file+head "%<%Y>/%<%m>/${slug}.org" "#+TITLE: ${title}\n#+DATE: %U\n\n")
+      (file+head "%<%Y>/${slug}.org" "#+TITLE: ${title}\n#+DATE: %U\n\n")
       :unnarrowed t)
      ("e" "encrypted concept" plain "%?" 
-      :target (file+head "%<%Y>/%<%m>/${slug}.org.gpg" "#+TITLE: ${title}\n#+DATE: %U\n#+FILETAGS: :gpg:encrypted:\n")
+      :target (file+head "%<%Y>/${slug}.org.gpg" "#+TITLE: ${title}\n#+DATE: %U\n#+FILETAGS: :gpg:encrypted:\n")
       :unnarrowed t)
      ))
   (setopt
@@ -379,10 +379,10 @@ will not be modified."
    '(
      ("d" "daily" plain
       (file "~/.emacs.d/jb/capture-templates/daily_template.org")
-      :if-new (file+head "%<%Y>/%<%m>/%<%Y-%m-%d>.org" "#+TITLE: %<%Y-%m-%d>\n#+FILETAGS: :journal:\n\n"))
+      :if-new (file+head "%<%Y>/%<%Y-%m-%d>.org" "#+TITLE: %<%Y-%m-%d>\n#+FILETAGS: :journal:\n\n"))
      ("D" "daily w/ link" plain
       (file "~/.emacs.d/jb/capture-templates/daily_template_with_link.org")
-      :if-new (file+head "%<%Y>/%<%m>/%<%Y-%m-%d>.org" "#+TITLE: %<%Y-%m-%d>\n#+FILETAGS: :journal:\n\n"))
+      :if-new (file+head "%<%Y>/%<%Y-%m-%d>.org" "#+TITLE: %<%Y-%m-%d>\n#+FILETAGS: :journal:\n\n"))
      ("r" "Link to read later" plain
       (file "~/.emacs.d/jb/capture-templates/daily_template_with_link.org")
       :if-new (file+head "to_read.org" "#+TITLE: Deep links to read \n#+FILETAGS: :to_read:\n\n"))
