@@ -699,15 +699,15 @@ will not be modified."
   (emacs-lisp-mode-hook . easy-escape-minor-mode))
 
 (use-package sql-indent
-  :hook ((sql-mode . sqlind-minor-mode)))
+  :hook (sql-mode . sqlind-minor-mode))
 
 (defun my-occur-non-ascii ()
-  "Find non-ascii characters using occur."
+  "Find non-ASCII characters using `occur'."
   (interactive)
   (occur "[^[:ascii:]]"))
 
 (defun my-highlight-non-ascii ()
-  "Highlight non-ascii characters."
+  "Highlight non-ASCII characters in the current buffer."
   (interactive)
   (highlight-regexp "[^[:ascii:]]+"))
 
