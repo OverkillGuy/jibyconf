@@ -250,8 +250,21 @@ will not be modified."
                    (set-fontset-font nil 'symbol ,symbols-font))))))
 
 
-;; Fix info mode navigation broken in evil-mode
-(evil-set-initial-state 'Info-mode 'emacs)
+
+
+;; Org-mode info page is missing from normal emacs
+;; Seems both "make info" in package is missing.
+;; Fixed by shell cmd:
+;; cd ~/.emacs.d/.local/straight/repos/org/ && make info
+;; And then the resulting folder isn't in Info-directory-list, add it:
+(with-eval-after-load 'info
+  (add-to-list 'Info-directory-list
+               (expand-file-name "~/.emacs.d/.local/straight/repos/org/doc/"))
+  (with-eval-after-load 'evil
+    ;; And Info is not in emacs mode
+    (setq evil-normal-state-modes
+          (remove 'Info-mode evil-normal-state-modes))
+    (add-to-list 'evil-emacs-state-modes 'Info-mode)))
 
 (use-package org
   ;; No line numbers in org-mode, you monsters
