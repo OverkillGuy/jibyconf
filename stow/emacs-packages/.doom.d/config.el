@@ -423,11 +423,6 @@ will not be modified."
   (evil-kill-on-visual-paste nil))
 
 
-(defun show-gherkin ()
-  "Show the gherkin features of this buffer in a separate window"
-  (interactive)
-  (occur "\\(Given\\|When\\|Then\\|And\\|But\\|Scenario\\|Background\\|Feature\\|In order to\\|As a\\|I want to\\|I need to\\|So that\\)"))
-
 (defun jb/openai-config ()
   "Configure gptel for OpenAI online setup"
   (setopt gptel-api-key
@@ -728,3 +723,17 @@ will not be modified."
   :custom
   (eca-chat-use-side-window nil)
   (eca-chat-tab-line nil))
+(defvar gherkin-keywords
+  '("Given" "When" "Then" "And" "But" "Scenario" "Background" "Feature" "In order to" "As a" "I want to" "I need to" "So that")
+  "The keywords of Gherkin")
+
+(defun show-gherkin ()
+  "Show the gherkin features of this buffer in a separate window"
+  (interactive)
+  (occur (mapconcat #'regexp-quote gherkin-keywords "\\|")))
+
+;; Highlight all the Gherkin keywords in normal font
+(with-eval-after-load 'hl-todo
+  (dolist (keyword gherkin-keywords)
+    (add-to-list 'hl-todo-keyword-faces
+                 `(,keyword font-lock-keyword-face bold))))
