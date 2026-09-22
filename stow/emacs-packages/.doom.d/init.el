@@ -13,6 +13,8 @@
 ;;
 ;;   Alternatively, press 'gd' (or 'C-c c d') on a module to browse its
 ;;   directory (for easy access to its source code).
+;; https://github.com/doomemacs/core/issues/8880#issuecomment-5465658688
+(autoload 'define-compilation-mode "compile" nil nil 'macro)
 
 (doom! :input
        ;;bidi              ; (tfel ot) thgir etirw uoy gnipleh
