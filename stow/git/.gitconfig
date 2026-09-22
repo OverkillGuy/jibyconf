@@ -23,3 +23,17 @@
     excludesfile = ~/.config/git/gitignore
 [init]
 	defaultBranch = main
+# Inspired by https://blog.gitbutler.com/how-git-core-devs-configure-git
+[diff]
+        algorithm = histogram
+        colorMoved = plain
+        mnemonicPrefix = true
+        renames = true
+[push]
+        default = simple
+        autoSetupRemote = true
+        followTags = true
+[fetch]
+        prune = true
+        pruneTags = true
+        all = true
